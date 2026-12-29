@@ -134,7 +134,7 @@ func (c *Emby) CheckRefreshState() bool {
 func (c *Emby) SearchSongs(tracks []*models.Track) error {
 	for _, track := range tracks {
 		searchQuery := util.CleanSearchTitle(track.CleanTitle)
-		reqParam := fmt.Sprintf("/emby/Items?IncludeMediaTypes=Audio&SearchTerm=%s&Recursive=true&Fields=Path,ProviderIDs", url.QueryEscape(searchQuery))
+		reqParam := fmt.Sprintf("/emby/Items?IncludeItemTypes=Audio&SearchTerm=%s&Recursive=true&Fields=Path,ProviderIDs", url.QueryEscape(searchQuery))
 
 		body, err := c.HttpClient.MakeRequest("GET", c.Cfg.URL+reqParam, nil, c.Cfg.Creds.Headers)
 		if err != nil {
